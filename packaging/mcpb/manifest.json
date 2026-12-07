@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "autocad-mcp",
+  "display_name": "AutoCAD MCP",
+  "version": "__VERSION__",
+  "description": "Controla AutoCAD (COM / AutoLISP) o genera DXF sin AutoCAD. Incluye Python y todas sus dependencias.",
+  "long_description": "Servidor MCP para AutoCAD con tres backends: COM (AutoCAD completo, recomendado para AutoCAD 2025), File IPC (vía el dispatcher AutoLISP mcp_dispatch.lsp, incluido en la carpeta server/lisp-code del paquete) y ezdxf (DXF sin AutoCAD). Este paquete lleva un intérprete Python 3.12 embebido para Windows x64 con todas las dependencias: no hace falta instalar Python, uv ni nada más.",
+  "author": {
+    "name": "Nordiska Brand AB"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["autocad", "cad", "dwg", "dxf", "com", "autolisp"],
+  "server": {
+    "type": "binary",
+    "entry_point": "python/python.exe",
+    "mcp_config": {
+      "command": "${__dirname}/python/python.exe",
+      "args": ["-I", "-m", "autocad_mcp"],
+      "env": {
+        "AUTOCAD_MCP_BACKEND": "${user_config.backend}",
+        "AUTOCAD_MCP_CAD_TYPE": "${user_config.cad_type}",
+        "AUTOCAD_MCP_IPC_DIR": "${user_config.ipc_dir}",
+        "AUTOCAD_MCP_IPC_TIMEOUT": "${user_config.ipc_timeout}",
+        "AUTOCAD_MCP_ONLY_TEXT": "${user_config.only_text}",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONUTF8": "1"
+      }
+    }
+  },
+  "tools": [
+    {"name": "drawing", "description": "Gestión de dibujos: crear, abrir, guardar, info, purgar, PDF, deshacer..."},
+    {"name": "entity", "description": "Crear y modificar entidades (líneas, círculos, polilíneas, arcos, textos, sombreados...)"},
+    {"name": "layer", "description": "Gestión de capas"},
+    {"name": "block", "description": "Bloques y atributos"},
+    {"name": "annotation", "description": "Textos, cotas y directrices"},
+    {"name": "pid", "description": "Símbolos y líneas P&ID"},
+    {"name": "view", "description": "Zoom, encuadre y captura de pantalla"},
+    {"name": "system", "description": "Estado, salud, reinicialización y ejecución de LISP"},
+    {"name": "query", "description": "Consultas de solo lectura sobre el dibujo"},
+    {"name": "search", "description": "Búsqueda de entidades, textos y equipos"},
+    {"name": "geometry", "description": "Distancias, longitudes, áreas, bounding boxes"},
+    {"name": "select", "description": "Operaciones masivas y buscar/reemplazar"},
+    {"name": "modify", "description": "Cambiar propiedades y textos"},
+    {"name": "validate", "description": "Controles de calidad del dibujo"},
+    {"name": "export", "description": "Exportación de datos, BOM e informes"},
+    {"name": "xref", "description": "Referencias externas"},
+    {"name": "layout", "description": "Presentaciones y ventanas gráficas"},
+    {"name": "electrical", "description": "Cálculos eléctricos (NEC)"},
+    {"name": "connection", "description": "Conexión multi-CAD y cambio de backend"},
+    {"name": "batch", "description": "Dibujo por lotes"},
+    {"name": "nlp", "description": "Órdenes CAD en lenguaje natural (EN/SV)"},
+    {"name": "excel_export", "description": "Exportación a Excel"},
+    {"name": "magicad", "description": "Integración con MagiCAD"}
+  ],
+  "user_config": {
+    "backend": {
+      "type": "string",
+      "title": "Backend",
+      "description": "com (recomendado para AutoCAD 2025 completo), file_ipc (requiere cargar mcp_dispatch.lsp en AutoCAD), ezdxf (sin AutoCAD) o auto. Ojo: 'auto' elige file_ipc en cuanto ve una ventana de AutoCAD con un .dwg abierto, y falla si el LISP no está cargado.",
+      "default": "com",
+      "required": false
+    },
+    "cad_type": {
+      "type": "string",
+      "title": "Programa CAD (backend COM)",
+      "description": "autocad, zwcad, gcad o bricscad",
+      "default": "autocad",
+      "required": false
+    },
+    "ipc_dir": {
+      "type": "string",
+      "title": "Carpeta de intercambio (File IPC)",
+      "description": "Debe coincidir con *mcp-ipc-dir* de mcp_dispatch.lsp. No la cambies salvo que también edites el LISP.",
+      "default": "C:/temp",
+      "required": false
+    },
+    "ipc_timeout": {
+      "type": "string",
+      "title": "Timeout de File IPC (segundos)",
+      "description": "Entre 1 y 300",
+      "default": "30",
+      "required": false
+    },
+    "only_text": {
+      "type": "string",
+      "title": "Desactivar capturas de pantalla",
+      "description": "true para devolver solo texto (sin imágenes)",
+      "default": "false",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32"]
+  }
+}

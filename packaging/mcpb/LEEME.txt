@@ -1,0 +1,22 @@
+AutoCAD MCP - paquete .mcpb para Windows x64
+=============================================
+
+Instalación
+-----------
+1. Claude Desktop > Configuración > Extensiones > Instalar extensión... (o arrastrar el .mcpb).
+2. Dejar el backend en "com" (valor por defecto) para AutoCAD 2025 completo.
+3. Abrir AutoCAD y un dibujo ANTES de usar las herramientas.
+   AutoCAD y Claude Desktop deben ejecutarse con el mismo nivel de privilegios
+   (los dos normales o los dos "como administrador"); si no, COM no conecta.
+
+El paquete incluye Python 3.12 y todas las dependencias: no hay que instalar nada más.
+
+Backend File IPC (opcional, más operaciones)
+--------------------------------------------
+El LISP está dentro de la extensión instalada, en:
+  %APPDATA%\Claude\Claude Extensions\<id de la extensión>\server\lisp-code\mcp_dispatch.lsp
+1. En AutoCAD: APPLOAD > cargar mcp_dispatch.lsp (o añadirlo al "Conjunto de inicio").
+2. Si AutoCAD avisa de ubicación no fiable, añadir esa carpeta a TRUSTEDPATHS.
+3. Cambiar el backend de la extensión a "file_ipc", o en caliente:
+   connection(operation="switch_backend", data={"backend": "file_ipc"})
+La carpeta de intercambio es C:/temp (se crea sola).
